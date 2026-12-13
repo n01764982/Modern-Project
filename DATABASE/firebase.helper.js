@@ -1,55 +1,60 @@
-import {db} from "../CONFIG/firebase.config";
-import {collection, doc} from 'firebase/firestore';
+import { db } from "../config/firebase.config.js";
+import { collection, doc } from "firebase/firestore";
 
 export const ensureFirestoreInitialized = () => {
-    if(!db){
-        throw new Error('Firestore is not initilized');
-    }
+  if (!db) {
+    throw new Error("Firestore is not initialized");
+  }
+};
+export const getMarathonCollectionRef = () => {
+  ensureFirestoreInitialized();
+
+  return collection(db, "marathons");
 };
 
-export const getMarathonCollectionRef = () => {
-    ensureFirestoreInitialized();
-    return collection(db, "marathons");
-}
+export const getUsersCollectionRef = () => {
+  ensureFirestoreInitialized();
 
-export const getMarathonsCollectionRef = () => {
-    ensureFirestoreInitialized();
-    return collection(db, "users");
-}
+  return collection(db, "users");
+};
 
 export const getUserDoc = (email) => {
-    ensureFirestoreInitialized();
-    return doc(db, "users", email);
-}
+  ensureFirestoreInitialized();
+
+  return doc(db, "users", email);
+};
 
 export const getUsersMarathonCollectionRef = (email) => {
-    ensureFirestoreInitialized();
-    return collection(db,"users",email, "marathons");
-}
+  ensureFirestoreInitialized();
+
+  return collection(db, "users", email, "marathons");
+};
 
 export const getAuthErrorMessage = (error) => {
-    switch(error.code){
-        case "auth/email-already-in-use":
-            return "Email already exists.";
+  switch (error.code) {
+    case "auth/email-already-in-use":
+      return "Email already exists.";
 
-        case "auth/invalide-email":
-            return "Invalid email address.";
-        case "auth/weak-password":
-            return "Password must be at least 6 characters";
+    case "auth/invalid-email":
+      return "Invalid email address.";
 
-        case "auth/user-not-found":
-            return "Accout not found";
+    case "auth/weak-password":
+      return "Password must be at least 6 characters.";
 
-        case "auth/wrong-password":
-            return "Incorrect password.";
+    case "auth/user-not-found":
+      return "Account not found.";
 
-        case "auth/invalid-credential":
-            return "Invalid email or password."
+    case "auth/wrong-password":
+      return "Incorrect password.";
 
-        default:
-            return error.message;
-    }
-}
+    case "auth/invalid-credential":
+      return "Invalid email or password.";
+
+    default:
+      return error.message;
+  }
+};
+
 
 export const getFirestoreErrorMessage = (error) => {
   switch (error.code) {
