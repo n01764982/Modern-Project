@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { addMarathons, fetchMarathons } from "./marathonThunk";
+import { addMarathons, fetchMarathons, deleteMarathons } from "./marathonThunk";
 //install reduxjs/toolkit and dotenv
 const initialState = {
     listOfMarathons: [],
@@ -48,6 +48,22 @@ const marathonSlice = createSlice({
                     state.loading = false
                     state.error = null
                     state.successMessage = "New marathon added successfully"
+                })
+                .addCase(deleteMarathons.pending, (state) => { 
+                    state.loading = true
+                    state.error = null
+                    state.successMessage = null
+                })
+                .addCase(deleteMarathons.rejected, (state, action) => { 
+                    state.loading = false
+                    state.error = action.payload || "Unable to delete the marathon"
+                    state.successMessage = null
+                })
+                .addCase(deleteMarathons.fulfilled, (state, action) => { 
+                    state.listOfMarathons=state.listOfMarathons.filter(marathon => marathon.id !== action.payload);
+                    state.loading = false
+                    state.error = null
+                    state.successMessage = "Marathon Deleted successfully"
                 })
 }
 })
