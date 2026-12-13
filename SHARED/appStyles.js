@@ -73,7 +73,52 @@ const appStyles = StyleSheet.create({
     fontSize: 18,
     marginVertical: 8,
     textAlign: "center",
-    
+  },
+  authContainer: {
+    flex: 1,
+    justifyContent: "center",
+    backgroundColor: "#f4f6f8",
+    padding: 24,
+  },
+
+  authCard: {
+    backgroundColor: "#fff",
+    borderRadius: 16,
+    padding: 24,
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  authTitle: {
+    fontSize: 28,
+    fontWeight: "700",
+    textAlign: "center",
+    color: "#222",
+    marginBottom: 8,
+  },
+  authSubtitle: {
+    textAlign: "center",
+    color: "#666",
+    marginBottom: 30,
+  },
+  authLabel: {
+    fontWeight: "600",
+    marginBottom: 6,
+    color: "#333",
+  },
+  authInput: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 16,
+    backgroundColor: "#fff",
   },
 });
 
