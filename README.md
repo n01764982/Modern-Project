@@ -42,12 +42,13 @@ while registered, you can create view an list of created Marathons made by other
 - UI/UX design
 - Styling
 - Screens Functionality
-
+- Authorization
 
 ##### Ramone: 
 - Initial Set Up
 - Firebase files
 - App Navigation
+- Pages
 
 
 
