@@ -27,13 +27,14 @@ while registered, you can create view an list of created Marathons made by other
    ```
    
 ## Features
-- Searching/Search Bar
+- Flatlist to view marathons
+- Different databases for users specific 
 - Creating Movie Marathon Screen
 - Login Screen
 - Register Screen(For Unregistered Users)
 - Buffering page(When moving from page to page)
 - Marathon Screen (to view the list of created Marathons)
-- Log Out in Settings Page
+- Log Out in header for screens
 
 ## Contributions
 
